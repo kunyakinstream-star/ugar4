@@ -16,7 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -59,7 +59,7 @@ public final class UgarManager {
 	/** Получить состояние блока по его стандартному ID Minecraft. */
 	private static BlockState blockState(String path) {
 		return BuiltInRegistries.BLOCK
-				.getValue(ResourceLocation.withDefaultNamespace(path))
+				.getValue(Identifier.withDefaultNamespace(path))
 				.defaultBlockState();
 	}
 	private static final Map<UUID, PlayerState> STATES = new HashMap<>();
