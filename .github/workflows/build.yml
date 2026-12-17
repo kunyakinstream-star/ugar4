@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.5.1
-      - run: ./gradlew build --no-daemon
+      - run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ugar-jar
