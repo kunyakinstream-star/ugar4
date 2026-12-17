@@ -1,0 +1,38 @@
+{
+  "targets": {
+    "history": { "persistent": true },
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "ugar:post/drunk_blend",
+      "inputs": [
+        { "sampler_name": "Current", "target": "minecraft:main" },
+        { "sampler_name": "History", "target": "history", "bilinear": true }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "DrunkConfig": [
+          { "name": "Params", "type": "vec4", "value": [0.88, 0.0015, 0.0011, 0.0032] }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "ugar:post/drunk_copy",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" }
+      ],
+      "output": "history"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "ugar:post/drunk_copy",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}
