@@ -12,9 +12,11 @@ import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,15 +46,22 @@ public final class UgarManager {
 	private static final int DIEV_DELAY = 140;            // 7 секунд после трипа
 
 	private static final BlockState[] SLURRY = {
-			Blocks.YELLOW_CONCRETE_POWDER.defaultBlockState(),
-			Blocks.LIME_CONCRETE_POWDER.defaultBlockState(),
+			blockState("yellow_concrete_powder"),
+			blockState("lime_concrete_powder"),
 			Blocks.SLIME_BLOCK.defaultBlockState(),
-			Blocks.YELLOW_CONCRETE_POWDER.defaultBlockState(),
+			blockState("yellow_concrete_powder"),
 	};
 	private static final BlockState[] MEAT = {
 			Blocks.NETHER_WART_BLOCK.defaultBlockState(),
-			Blocks.RED_TERRACOTTA.defaultBlockState(),
+			blockState("red_terracotta"),
 	};
+
+	/** Получить состояние блока по его стандартному ID Minecraft. */
+	private static BlockState blockState(String path) {
+		return BuiltInRegistries.BLOCK
+				.getValue(ResourceLocation.withDefaultNamespace(path))
+				.defaultBlockState();
+	}
 	private static final Map<UUID, PlayerState> STATES = new HashMap<>();
 
 	private static final class PlayerState {
